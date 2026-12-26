@@ -1,0 +1,48 @@
+/* Exactus — Full-screen "Datos del proyecto" screen
+   (#/project/<pid>/edit[?focus=pricing]): compact header with "Volver al
+   proyecto", title and project name over the project form card. Tokens only. */
+
+.screen--project-edit {
+  gap: var(--space-4);
+}
+
+.project-edit-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  flex: none;
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.project-edit__back {
+  flex: none;
+  padding: 0 16px 0 12px;
+}
+
+.project-edit-header__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.project-edit-header__title {
+  font-size: var(--text-lg);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.project-edit-header__meta {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

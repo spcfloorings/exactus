@@ -1,0 +1,125 @@
+/* Exactus — Measurement editor screen (Plano + Cálculos):
+   the whole screen belongs to the drawing workspace. There is no title
+   header: the measurement name lives in the app topbar breadcrumb, and the
+   single top toolbar (css/canvas.css .view-bar) starts with the icon-only
+   navigation/actions controls (Volver, Hacer cálculos, Acciones ≡) followed
+   by the view and history groups. Below it, the vertical icon-only tool rail
+   on the left and the canvas stage filling the remaining space. The tabbed
+   Inspector / Mediciones / Materiales / Costos panel lives in its own
+   full-screen route (css/screens/calcs.css). */
+
+.screen--editor {
+  max-width: none;
+  height: 100%;
+  min-height: 560px;
+  gap: var(--space-4);
+}
+
+/* Leading toolbar controls: icon-only 48 px buttons (.btn--icon); the group
+   wrapper (.view-group) already supplies the shared separator. */
+.editor-back,
+.editor-calcs-btn {
+  flex: none;
+}
+
+/* Actions overflow menu (icon-only ≡ toggle, custom dropdown, no native
+   dialogs, no hover dependency). The list is position: fixed and clamped to
+   the viewport by JS so the horizontally scrollable toolbar never clips it. */
+.actions-menu {
+  position: relative;
+  flex: none;
+}
+
+.actions-menu--open .actions-menu__toggle {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+
+.actions-menu__list {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 236px;
+  max-width: min(320px, calc(100vw - 16px));
+  padding: var(--space-1);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.actions-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--touch);
+  padding: 0 12px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.actions-menu__item .icon {
+  color: var(--muted);
+}
+
+.actions-menu__item--danger {
+  color: var(--danger);
+}
+
+.actions-menu__item--danger .icon {
+  color: var(--danger);
+}
+
+.actions-menu__item:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .actions-menu__item:hover {
+    background: var(--surface-hover);
+    border-color: var(--line);
+    color: var(--ink);
+  }
+
+  .actions-menu__item--danger:hover {
+    background: var(--danger-soft);
+    border-color: var(--danger-line);
+    color: var(--danger);
+  }
+}
+
+/* Drawing workspace: the editor column uses the whole screen area */
+.editor-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Row below the view toolbar: tool rail (left) + canvas stage (rest) */
+.editor-body {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-2);
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}

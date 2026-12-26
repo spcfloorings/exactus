@@ -1,0 +1,100 @@
+/* Exactus — Projects screen (list of local projects). Each card shows the
+   project name, client and a brief description with a single "Abrir" action;
+   the whole card is tappable to open. */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+.projects-list-host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Header gear: "Configuración de Exactus" access (icon-only, 48 px). */
+.projects-config-btn {
+  flex: none;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.project-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-5) var(--space-5) var(--space-4);
+}
+
+.project-card__title {
+  font-size: var(--text-lg);
+  overflow-wrap: anywhere;
+}
+
+.project-card__client {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px var(--space-2);
+  min-width: 0;
+}
+
+.project-card__client-label {
+  flex: none;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.project-card__client-value {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.project-card__client--empty .project-card__client-value {
+  color: var(--faint);
+}
+
+/* Brief description: at most three lines, long words break, card never grows
+   out of proportion. */
+.project-card__desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  color: var(--muted);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.project-card__desc--empty {
+  color: var(--faint);
+}
+
+.project-card__footer {
+  padding: var(--space-3) var(--space-5) var(--space-4);
+  background: var(--surface-2);
+  border-top: 1px solid var(--line);
+}
+
+.project-card__open {
+  width: 100%;
+}
+
+@media (max-width: 520px) {
+  .projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

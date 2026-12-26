@@ -1,0 +1,220 @@
+/* Exactus — "Configuración de Exactus" screen (#/config and
+   #/project/<pid>/config): compact header with "Volver a proyectos" /
+   "Volver al proyecto" above the shared Materiales de Exactus catalog panel.
+   Same header language as the full-screen "Datos del proyecto" screen.
+   Tokens only. */
+
+.screen--config {
+  gap: var(--space-4);
+}
+
+.config-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  flex: none;
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.config-header__back {
+  flex: none;
+  padding: 0 16px 0 12px;
+}
+
+.config-header__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.config-header__title {
+  font-size: var(--text-lg);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.config-header__meta {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* --- Configuration menu (root /config and /project/:id/config) --- */
+
+.config-menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-3);
+}
+
+.config-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 72px;
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.config-option:hover {
+  background: var(--surface-hover);
+  border-color: var(--line-strong);
+}
+
+.config-option:focus-visible {
+  outline: 2px solid var(--ink-blue);
+  outline-offset: 2px;
+}
+
+.config-option__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--ink-slate);
+}
+
+.config-option__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.config-option__title {
+  font-size: var(--text-md);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.config-option__desc {
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.config-option__meta {
+  font-size: var(--text-xs);
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+
+.config-option__meta:empty {
+  display: none;
+}
+
+.config-option__chevron {
+  flex: none;
+  display: inline-flex;
+  color: var(--muted);
+}
+
+/* --- Roles card (global editable role registry) --- */
+
+.roles-card {
+  flex: none;
+}
+
+.roles-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.roles-card__head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.roles-card__title {
+  margin: 0;
+  font-size: var(--text-md);
+  line-height: 1.25;
+}
+
+.roles-card__hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.roles-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.role-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.role-row__label {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.role-row__input {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.role-row__delete {
+  flex: none;
+}
+
+.role-row__error {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.roles-add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.roles-add__input {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.roles-add__btn {
+  flex: none;
+}
+
+.roles-add__error {
+  margin: 0;
+}

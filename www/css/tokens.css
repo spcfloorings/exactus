@@ -1,0 +1,136 @@
+/* Exactus — Design tokens ("Marfil & Pizarra").
+   Single source of truth for color, typography, shape and depth.
+   Values follow memo/Estilo de UI.txt; do not add new colors, fonts or
+   shadows in other stylesheets without updating that guide first. */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg: #f7f6f3;
+  --surface: #ffffff;
+  --surface-2: #fbfaf8;
+  --surface-hover: #f4f2ee;
+
+  /* Ink */
+  --ink: #1c1f24;
+  --ink-2: #3d434c;
+  /* AA-tuned tertiary inks: both keep >= 4.5:1 on surface and bg. */
+  --muted: #616974;
+  --faint: #68707b;
+
+  /* Lines */
+  --line: #e7e5e0;
+  --line-2: #efede8;
+  --line-strong: #d6d3cc;
+
+  /* Accent (slate blue, used sparingly) */
+  --accent: #3a5a8c;
+  --accent-strong: #2c466f;
+  --accent-soft: #eef2f8;
+  --accent-line: #c9d6e8;
+
+  /* States */
+  --ok: #2f7d5b;
+  --ok-soft: #edf6f1;
+  --ok-line: #cfe6da;
+  --ok-flash-line: #d3e8dc;
+  --ok-ink: #1e5a41;
+  --warn: #946418;
+  --warn-soft: #fbf4e8;
+  --warn-line: #ead9bb;
+  --danger: #a63a45;
+  --danger-soft: #fbeeee;
+  --danger-line: #eccdd0;
+  --danger-line-strong: rgba(166, 58, 69, 0.28);
+  --danger-ink: #7c2733;
+  --danger-soft-hover: #f6dddd;
+  --danger-soft-hover-ink: #8a2b35;
+  --danger-strong-hover: #8d303a;
+
+  /* Table header band: light slate blue with dark ink. AA contrast:
+     --table-head-ink (#1c1f24) on --table-head-bg (#dce5f1) is 13.0:1. */
+  --table-head-bg: #dce5f1;
+  --table-head-ink: #1c1f24;
+
+  /* Annotation ink palette ("Marfil & Pizarra"): AA-friendly inks on the
+     ivory background and white surfaces; --ink-highlight is the highlighter
+     marker tone (painted translucent, alpha ~0.35). Persisted on each shape
+     as the resolved color string when the stroke is created. */
+  --ink-slate: #2b3440;
+  --ink-blue: #2c5a94;
+  --ink-red: #a63a45;
+  --ink-green: #2f6f55;
+  --ink-amber: #8a5a12;
+  --ink-highlight: #e0b53a;
+
+  /* Floating measure chips over the canvas (draft bar and selection card):
+     translucent light slate-blue derived from the accent tokens. */
+  --measure-chip-bg: rgba(238, 242, 248, 0.9);
+  --measure-chip-border: #c9d6e8;
+  --measure-chip-label: #3a5a8c;
+  --measure-chip-value: #1c1f24;
+
+  /* Depth */
+  --shadow-sm: 0 1px 2px rgba(28, 31, 36, 0.04);
+  --shadow: 0 1px 2px rgba(28, 31, 36, 0.04), 0 8px 24px rgba(28, 31, 36, 0.05);
+  --ring: 0 0 0 3px rgba(58, 90, 140, 0.16);
+  --backdrop: rgba(28, 31, 36, 0.42);
+
+  /* Typography (system fonts only, no external loading) */
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 28px;
+
+  /* Shape */
+  --radius-sm: 7px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Spacing (4 px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  /* Layout and interaction */
+  --touch: 48px;
+  --topbar-h: 60px;
+  --content-max: 1240px;
+  --dur: 150ms;
+  --ease: ease;
+
+  /* Scrollbars (derived tones from the guide) */
+  --scrollbar-thumb: #d6d3cc;
+  --scrollbar-thumb-hover: #c2beb5;
+
+  /* Action identities on the project screen: green for the project-data
+     entry (a marked hover tone of the ok family) and warm amber for
+     «Nueva medición». Text/icon keep AA (>= 4.5:1) on the -soft tones. */
+  --ok-soft-hover: #e6f2eb;
+  --warm: #94551b;
+  --warm-soft: #fcf4ea;
+  --warm-hover: #f8e9d6;
+  --warm-line: #e3c8a4;
+
+  /* Field calculator "Unidad" (count) family: muted violet; --count ink on
+     --count-soft keeps AA contrast (>= 4.5:1). */
+  --count: #5b5687;
+  --count-soft: #f1eff7;
+  --count-line: #d6d3e6;
+
+  /* Field calculator "Peso" (weight) family: muted teal; --weight ink on
+     --weight-soft keeps AA contrast (>= 4.5:1). */
+  --weight: #3f6b6f;
+  --weight-soft: #eef5f5;
+  --weight-line: #cfe0e0;
+}

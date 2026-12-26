@@ -1,0 +1,1062 @@
+/* Exactus — Project screen: data section (entry to the full-screen form),
+   simple measurement list with per-row actions (open, pending export, delete),
+   expandable "Resumen de mediciones y totales" section and the header gear
+   options menu. The full-screen form lives in css/screens/project_edit.css.
+   Tokens only. */
+
+/* Header project options: icon-only gear (48 px) + custom dropdown menu.
+   Opens on click/ArrowDown/ArrowUp; closes on outside press, Escape, Tab,
+   resize or choosing an option. */
+.project-menu {
+  position: relative;
+  flex: none;
+}
+
+.project-menu__toggle {
+  width: var(--touch);
+  height: var(--touch);
+  padding: 0;
+}
+
+.project-menu--open .project-menu__toggle {
+  background: var(--surface-2);
+  border-color: var(--faint);
+}
+
+.project-menu__list {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 250px;
+  max-width: min(340px, calc(100vw - 32px));
+  padding: var(--space-1);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.project-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--touch);
+  padding: 0 12px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.project-menu__item .icon {
+  color: var(--muted);
+}
+
+.project-menu__item--danger {
+  color: var(--danger);
+}
+
+.project-menu__item--danger .icon {
+  color: var(--danger);
+}
+
+/* "Enviar a Google Sheet" disabled in the OPEN profile (no account). */
+.project-menu__item--disabled,
+.project-menu__item--disabled:disabled {
+  color: var(--muted);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.project-menu__item--disabled .icon {
+  color: var(--muted);
+}
+
+.project-menu__note {
+  margin: 0 4px 6px;
+  padding: 8px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  white-space: normal;
+}
+
+.project-menu__note-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.project-menu__note-link:focus-visible {
+  outline: 2px solid var(--ink-blue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.project-menu__item:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .project-menu__item:hover {
+    background: var(--surface-hover);
+    border-color: var(--line);
+    color: var(--ink);
+  }
+
+  .project-menu__item--danger:hover {
+    background: var(--danger-soft);
+    border-color: var(--danger-line);
+    color: var(--danger);
+  }
+
+  .project-menu__item--disabled:hover,
+  .project-menu__item--disabled:disabled:hover {
+    background: transparent;
+    border-color: transparent;
+    color: var(--muted);
+  }
+}
+
+.project-measurements-host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+/* Section 1: project data summary (name and client) + full-screen form entry */
+.project-data__body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.project-data__summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1 1 260px;
+  min-width: 0;
+  margin: 0;
+}
+
+.project-data__item {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px var(--space-3);
+  min-width: 0;
+}
+
+.project-data__label {
+  flex: none;
+  min-width: 64px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.project-data__value {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.project-data__value--empty {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.project-data__open {
+  flex: 0 1 auto;
+  padding-left: 14px;
+  padding-right: 12px;
+}
+
+/* Action row: "Editar datos" + "Enviar a Google Sheet" stay together on the
+   same line (wrapping as a block below the summary when space runs out). */
+.project-data__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* OPEN profile: send disabled with a note + link to Configuración › Cuenta. */
+.project-data__send-note {
+  flex: 1 1 100%;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.project-data__send-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.project-data__send-link:focus-visible {
+  outline: 2px solid var(--ink-blue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.project-data__flash-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Green identity for the project-data entry. Scoped to its own class (never
+   touches other buttons); the compound selector outranks .btn--primary and
+   .btn--primary:hover regardless of stylesheet order. */
+.btn.project-data__open {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.btn.project-data__open:active {
+  background: var(--ok-soft-hover);
+  color: var(--ok-ink);
+}
+
+@media (hover: hover) {
+  .btn.project-data__open:hover {
+    background: var(--ok-soft-hover);
+    border-color: var(--ok);
+    color: var(--ok-ink);
+  }
+}
+
+/* Section 2: measurements — header "Filtros" toggle + filter bar (collapsed by
+   default; unfolded by the toggle) */
+.measurements-filters-btn {
+  padding-left: 12px;
+  padding-right: 10px;
+}
+
+.measurements-filters-btn__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--surface);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.measurements-filters-btn__count--empty {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.measurements-filters-btn[aria-expanded="true"] {
+  background: var(--surface-2);
+  border-color: var(--line-strong);
+}
+
+.measurements-filters-btn--active[aria-expanded="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+
+.filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+}
+
+.filter-group__label {
+  flex: none;
+  min-width: 64px;
+}
+
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.segment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--touch);
+  padding: 0 14px;
+  background: var(--surface);
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.segment:active {
+  background: var(--accent-soft);
+}
+
+.segment[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+
+.segment__count {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.segment[aria-pressed="true"] .segment__count {
+  color: var(--accent);
+}
+
+@media (hover: hover) {
+  .segment:hover {
+    background: var(--surface-hover);
+  }
+
+  .segment[aria-pressed="true"]:hover {
+    background: var(--accent-soft);
+  }
+}
+
+/* Measurement list (title + badges + Abrir + three-line options menu) */
+.measurement-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.measurement-item + .measurement-item {
+  border-top: 1px solid var(--line-2);
+}
+
+.measurement-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  min-height: 68px;
+  padding: var(--space-3) var(--space-5);
+  color: var(--ink);
+}
+
+.measurement-row__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  color: var(--accent);
+}
+
+.measurement-row__main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.measurement-row__title {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.measurement-row__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.measurement-row__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  flex: 0 1 auto;
+  margin-left: auto;
+}
+
+.measurement-row__action {
+  padding-left: var(--space-3);
+  padding-right: var(--space-3);
+}
+
+.measurement-row__action--open {
+  padding-right: 12px;
+}
+
+/* Row "more options" menu: icon-only three-line button (48 px) + fixed
+   dropdown clamped to the viewport (never clipped by the card). */
+.row-menu {
+  position: relative;
+  flex: none;
+}
+
+.row-menu__toggle {
+  width: var(--touch);
+  height: var(--touch);
+  padding: 0;
+}
+
+.row-menu--open .row-menu__toggle {
+  background: var(--surface-2);
+  border-color: var(--faint);
+}
+
+.row-menu__list {
+  position: fixed;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 240px;
+  max-width: min(300px, calc(100vw - 16px));
+  padding: var(--space-1);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.row-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--touch);
+  padding: 0 12px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.row-menu__item .icon {
+  color: var(--muted);
+}
+
+.row-menu__item--danger {
+  color: var(--danger);
+}
+
+.row-menu__item--danger .icon {
+  color: var(--danger);
+}
+
+/* Pending export: clearly marked, still clickable so the row can explain
+   itself with a subtle inline notice. */
+.row-menu__item--pending {
+  color: var(--muted);
+}
+
+.row-menu__item-pending {
+  margin-left: auto;
+  padding-left: var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.row-menu__item:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .row-menu__item:hover {
+    background: var(--surface-hover);
+    border-color: var(--line);
+    color: var(--ink);
+  }
+
+  .row-menu__item--danger:hover {
+    background: var(--danger-soft);
+    border-color: var(--danger-line);
+    color: var(--danger);
+  }
+}
+
+.measurement-row__notice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 var(--space-5) var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.measurement-row__notice .icon {
+  color: var(--accent);
+}
+
+.measurement-toolbar {
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.measurement-toolbar .measurement-actions {
+  padding: 0;
+}
+
+.measurement-list-empty {
+  padding: var(--space-5);
+}
+
+/* Warm identity for the «Nueva medición» action. Scoped to its own class;
+   the compound selector outranks .btn--primary and .btn--primary:hover. */
+.btn.measurements-new-btn {
+  background: var(--warm-soft);
+  border-color: var(--warm-line);
+  color: var(--warm);
+  font-weight: 600;
+}
+
+.btn.measurements-new-btn:active {
+  background: var(--warm-hover);
+  border-color: var(--warm);
+}
+
+@media (hover: hover) {
+  .btn.measurements-new-btn:hover {
+    background: var(--warm-hover);
+    border-color: var(--warm);
+  }
+}
+
+/* Row actions shared with the note screen (visible buttons, >= 48 px) */
+.measurement-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0 var(--space-5) var(--space-4);
+}
+
+.measurement-actions .btn {
+  flex: 1 1 140px;
+  max-width: 260px;
+  padding-left: var(--space-3);
+  padding-right: var(--space-3);
+}
+
+/* Section 3: expandable "Resumen de mediciones y totales" (collapsed by
+   default; opens/closes from its header). */
+.project-summary__header {
+  padding: 0;
+}
+
+.project-summary__heading {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: inherit;
+  letter-spacing: normal;
+}
+
+.project-summary__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--touch);
+  padding: var(--space-3) var(--space-5);
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.project-summary__toggle:active {
+  background: var(--surface-hover);
+}
+
+.project-summary__toggle:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .project-summary__toggle:hover {
+    background: var(--surface-hover);
+  }
+}
+
+.project-summary__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.project-summary__title {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.project-summary__subtitle {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.project-summary__chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: var(--muted);
+  transition: transform var(--dur) var(--ease);
+}
+
+.project-summary--expanded .project-summary__chevron {
+  transform: rotate(180deg);
+}
+
+.project-summary__hint {
+  margin-top: var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.project-summary__warning {
+  margin-top: var(--space-4);
+}
+
+/* Summary tables: "Cálculos realizados" and "Materiales y costos".
+   Landscape: aligned grid rows with numeric columns right-aligned.
+   Portrait (<= 1000 px): rows become stacked cards with visible labels. */
+
+.project-summary__meta {
+  margin-top: var(--space-5);
+}
+
+.project-summary__block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.project-summary__block + .project-summary__block {
+  margin-top: var(--space-5);
+}
+
+.project-summary__block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  min-width: 0;
+}
+
+.project-summary__block-title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.project-summary__block-meta {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-table {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.summary-table__row {
+  display: grid;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  min-width: 0;
+  padding: 10px 12px;
+}
+
+.summary-table__row--calc {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.5fr) minmax(130px, 0.8fr) 80px;
+}
+
+.summary-table__row--mat {
+  grid-template-columns:
+    minmax(150px, 1.8fr)
+    minmax(78px, 0.7fr)
+    minmax(92px, 0.8fr)
+    minmax(96px, 0.8fr)
+    minmax(104px, 0.9fr)
+    minmax(112px, 0.95fr);
+}
+
+.summary-table__head {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.summary-table__col {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.summary-table__col--num {
+  text-align: right;
+}
+
+.summary-table__list {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.summary-table__list .summary-table__row + .summary-table__row {
+  border-top: 1px solid var(--line-2);
+}
+
+.summary-table__empty {
+  margin: 0;
+  padding: 14px 12px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.summary-table__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.summary-table__label {
+  display: none;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.35;
+}
+
+.summary-table__value-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.summary-table__cell--num .summary-table__value-wrap {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.summary-table__name {
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.summary-table__value {
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.summary-table__value--money {
+  font-family: var(--font-mono);
+}
+
+.summary-table__value--muted {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.summary-table__unit {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* Closing row "Total costo de mediciones" */
+.summary-table__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  padding: 12px;
+  background: var(--surface-2);
+  border-top: 1px solid var(--line);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.summary-table__total-label {
+  color: var(--ink);
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.summary-table__total-value {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-md);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* Closing notes (unpriced lines, calculations without quoted materials) */
+.project-summary__notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  margin-top: var(--space-4);
+}
+
+.project-summary__notes-title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+@media (max-width: 1000px) {
+  .summary-table {
+    gap: var(--space-3);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  /* Higher specificity than .summary-table__row (which becomes a card). */
+  .summary-table .summary-table__head {
+    display: none;
+  }
+
+  .summary-table__empty {
+    background: var(--surface-2);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+  }
+
+  .summary-table__list {
+    gap: var(--space-3);
+  }
+
+  .summary-table__row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+    padding: 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .summary-table__list .summary-table__row + .summary-table__row {
+    border-top-color: var(--line);
+  }
+
+  .summary-table__cell {
+    display: grid;
+    grid-template-columns: minmax(108px, 36%) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-2) var(--space-3);
+    padding: 6px 0;
+  }
+
+  .summary-table__cell:first-child {
+    padding-top: 0;
+  }
+
+  .summary-table__cell:last-child {
+    padding-bottom: 0;
+  }
+
+  .summary-table__cell + .summary-table__cell {
+    border-top: 1px solid var(--line-2);
+  }
+
+  .summary-table__label {
+    display: block;
+    padding-top: 1px;
+  }
+
+  .summary-table__cell--num .summary-table__value-wrap {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .summary-table__total {
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+  }
+}
+
+@media (max-width: 720px) {
+  .filter-bar {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+
+  .measurement-row {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+
+  .measurement-row__actions {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .measurement-row__notice {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+
+  .project-summary__toggle {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+
+  .measurement-actions {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+}
+
+@media (max-width: 600px) {
+  .project-data__actions {
+    width: 100%;
+  }
+
+  .project-data__open,
+  .project-data__send {
+    flex: 1 1 100%;
+  }
+}

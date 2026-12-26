@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Exactus">
+  <!-- Fondo marfil plano -->
+  <rect width="1024" height="1024" fill="#f7f6f3"/>
+
+  <!-- Borde interior hairline redondeado -->
+  <rect x="58" y="58" width="908" height="908" rx="180" fill="none" stroke="#1c1f24" stroke-opacity="0.14" stroke-width="7"/>
+
+  <!-- Plano base tecnico sutil -->
+  <g stroke="#1c1f24" stroke-opacity="0.11" stroke-width="5" stroke-linecap="round">
+    <line x1="250" y1="800" x2="774" y2="800"/>
+    <line x1="250" y1="800" x2="250" y2="776"/>
+    <line x1="774" y1="800" x2="774" y2="776"/>
+  </g>
+
+  <!-- Emblema: monograma E de precision -->
+  <g fill="none" stroke="#1c1f24" stroke-width="20" stroke-linecap="round">
+    <line x1="275" y1="283" x2="275" y2="741"/>
+    <line x1="275" y1="283" x2="574" y2="283"/>
+    <line x1="275" y1="512" x2="504" y2="512"/>
+    <line x1="275" y1="741" x2="574" y2="741"/>
+  </g>
+
+  <!-- Marcas finas de medicion -->
+  <g stroke="#1c1f24" stroke-width="7" stroke-linecap="round">
+    <line x1="418" y1="255" x2="418" y2="311"/>
+    <line x1="473" y1="267" x2="473" y2="299"/>
+    <line x1="418" y1="484" x2="418" y2="540"/>
+    <line x1="473" y1="496" x2="473" y2="528"/>
+    <line x1="418" y1="713" x2="418" y2="769"/>
+    <line x1="473" y1="725" x2="473" y2="757"/>
+  </g>
+
+  <!-- Linea de cota en azul pizarra -->
+  <g fill="none" stroke="#3a5a8c" stroke-linecap="round">
+    <line x1="514" y1="512" x2="741" y2="512" stroke-width="13"/>
+    <line x1="514" y1="480" x2="514" y2="544" stroke-width="9"/>
+    <line x1="699" y1="494" x2="699" y2="530" stroke-width="9"/>
+  </g>
+  <circle cx="741" cy="512" r="14" fill="#3a5a8c"/>
+</svg>

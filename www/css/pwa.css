@@ -1,0 +1,51 @@
+/* Exactus — PWA update notice ("Marfil & Pizarra").
+   A small, non-blocking status toast above the footer; tokens only.
+   Touch target >= 48 px; no hover is required to see or use it. */
+
+.pwa-update {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 40px);
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--space-4));
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font-size: var(--text-base);
+}
+
+.pwa-update[hidden] {
+  display: none;
+}
+
+.pwa-update__text {
+  min-width: 0;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.pwa-update__btn {
+  flex: none;
+  min-height: var(--touch);
+  min-width: var(--touch);
+  padding: 0 var(--space-5);
+}
+
+@media (max-width: 480px) {
+  .pwa-update {
+    width: calc(100vw - 2 * var(--space-3));
+    max-width: none;
+  }
+
+  .pwa-update__text {
+    flex: 1 1 auto;
+  }
+}

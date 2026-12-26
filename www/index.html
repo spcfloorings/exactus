@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f6f3">
+  <meta name="description" content="Exactus — mediciones y estimación de materiales en obra, 100% sin conexión.">
+  <title>Exactus</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/feedback.css">
+  <link rel="stylesheet" href="css/pwa.css">
+  <link rel="stylesheet" href="css/overlays.css">
+  <link rel="stylesheet" href="css/tips.css">
+  <link rel="stylesheet" href="css/canvas.css">
+  <link rel="stylesheet" href="css/tools.css">
+  <link rel="stylesheet" href="css/annotations.css">
+  <link rel="stylesheet" href="css/screens/projects.css">
+  <link rel="stylesheet" href="css/screens/project.css">
+  <link rel="stylesheet" href="css/screens/project_edit.css">
+  <link rel="stylesheet" href="css/screens/config_screen.css">
+  <link rel="stylesheet" href="css/screens/sheet_settings.css">
+  <link rel="stylesheet" href="css/screens/account_settings.css">
+  <link rel="stylesheet" href="css/screens/editor.css">
+  <link rel="stylesheet" href="css/screens/calcs.css">
+  <link rel="stylesheet" href="css/screens/calculations.css">
+  <link rel="stylesheet" href="css/screens/calculations_view.css">
+  <link rel="stylesheet" href="css/screens/costs.css">
+  <link rel="stylesheet" href="css/screens/materials_catalog.css">
+  <link rel="stylesheet" href="css/screens/material_wizard.css">
+  <link rel="stylesheet" href="css/screens/notes.css">
+  <link rel="stylesheet" href="css/screens/pdf_modal.css">
+</head>
+<body>
+  <div class="app-shell" id="app">
+    <header class="topbar" id="topbar">
+      <a class="brand" href="#/projects" aria-label="Exactus — Ir al inicio">
+        <img class="brand__mark" src="assets/icons/icon.svg" alt="" width="38" height="38">
+        <span class="brand__name">Exactus</span>
+      </a>
+      <nav class="topbar__context" id="topbar-context" aria-label="Ubicación"></nav>
+      <div class="topbar__meta" id="topbar-meta"></div>
+    </header>
+    <main class="outlet" id="outlet" tabindex="-1">
+      <p class="boot-message">Cargando Exactus…</p>
+    </main>
+    <footer class="app-footer" id="app-footer">
+      <span class="app-footer__slogan">Power by Kortez</span>
+    </footer>
+  </div>
+  <noscript>
+    <p class="boot-message">Exactus necesita JavaScript activado para funcionar sin conexión.</p>
+  </noscript>
+  <script src="libs/jspdf.umd.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
